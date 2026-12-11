@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show thumbnail generator (demo)</title>
+<meta name="description" content="Demo tool: pick a seller brand, type the show details, add product photos, and get four on-brand thumbnail options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bebas+Neue&family=Inter:wght@500;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16181d; --mute:#5d6370; --line:#e3e5ea; --bg:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 24px; border-bottom:1px solid var(--line); background:#fff; }
+  header h1 { font-size:20px; margin:0; }
+  header p { margin:2px 0 0; color:var(--mute); font-size:14px; max-width:720px; }
+  main { display:grid; grid-template-columns:340px minmax(0,1fr); gap:24px; padding:24px; max-width:1400px; margin:0 auto; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; padding:16px; } }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; align-self:start; }
+  .panel h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:22px 0 4px; }
+  .panel h2:first-child { margin-top:0; }
+  label { display:block; font-size:13px; font-weight:700; margin:10px 0 4px; }
+  input[type=text], input[type=date], input[type=time], select {
+    width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:15px; background:#fff; color:var(--ink);
+  }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .row3 { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(0,.7fr); gap:8px; }
+  .row3 input, .row3 select { min-width:0; padding-left:8px; padding-right:4px; }
+  .colors { display:flex; gap:14px; align-items:center; }
+  .colors label { margin:0; font-weight:500; display:flex; align-items:center; gap:8px; }
+  .colors input { width:44px; height:36px; border:1px solid var(--line); border-radius:8px; padding:2px; background:#fff; }
+  .btn { display:inline-block; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; color:var(--ink); }
+  .btn:hover { border-color:#c5c9d2; }
+  .btn.dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .file { font-size:13px; }
+  .hint { font-size:12px; color:var(--mute); margin:4px 0 0; }
+  .out-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+  .out-head h2 { font-size:16px; margin:0; }
+  .seg { display:flex; }
+  .seg button { padding:7px 12px; border:1px solid var(--line); background:#fff; font:inherit; font-size:14px; cursor:pointer; color:var(--ink); }
+  .seg button:first-child { border-radius:8px 0 0 8px; }
+  .seg button:last-child { border-radius:0 8px 8px 0; border-left:0; }
+  .seg button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } }
+  .opt { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; }
+  .opt canvas { width:100%; height:auto; display:block; border-radius:6px; background:#e9ebef; }
+  .opt .meta { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:14px; }
+  .status { font-size:13px; color:var(--mute); min-height:1.5em; margin:8px 0 0; }
+  footer { color:var(--mute); font-size:12px; text-align:center; padding:8px 16px 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Show thumbnail generator</h1>
+  <p>Pick a seller brand, type the show details, add product photos, and get four thumbnail options that match the brand. Built as a demo by Awan Falatehan.</p>
+</header>
+
+<main>
+  <form class="panel" id="form" autocomplete="off">
+    <h2>Seller brand</h2>
+    <label for="seller">Seller</label>
+    <select id="seller"></select>
+
+    <label for="bname">Seller name</label>
+    <input type="text" id="bname" maxlength="40">
+
+    <label>Brand colors</label>
+    <div class="colors">
+      <label><input type="color" id="c1"> Main</label>
+      <label><input type="color" id="c2"> Accent</label>
+    </div>
+
+    <label for="font">Font pair</label>
+    <select id="font"></select>
+
+    <label for="logoIn">Logo (optional)</label>
+    <input type="file" id="logoIn" class="file" accept="image/*">
+    <div class="btns">
+      <button type="button" class="btn" id="logoClear">Remove logo</button>
+      <button type="button" class="btn dark" id="saveBrand">Save seller</button>
+    </div>
+    <p class="hint">Saved sellers stay in this browser, so the same brand kit is ready for the next show.</p>
+
+    <h2>Show details</h2>
+    <label for="title">Show title</label>
+    <input type="text" id="title" maxlength="60">
+
+    <div class="row3">
+      <div><label for="date">Date</label><input type="date" id="date"></div>
+      <div><label for="time">Time</label><input type="time" id="time"></div>
+      <div><label for="tz">Zone</label>
+        <select id="tz"><option>ET</option><option>CT</option><option>MT</option><option>PT</option><option value="">None</option></select>
+      </div>
+    </div>
+
+    <label for="tag">Label</label>
+    <input type="text" id="tag" maxlength="20" placeholder="e.g. Live break">
+
+    <h2>Product photos</h2>
+    <input type="file" id="prodIn" class="file" accept="image/*" multiple>
+    <div class="btns"><button type="button" class="btn" id="prodReset">Use sample cards</button></div>
+    <p class="hint">Up to 3 photos. The first one is the main product.</p>
+    <p class="status" id="status" role="status"></p>
+  </form>
+
+  <section>
+    <div class="out-head">
+      <h2>Thumbnail options</h2>
+      <div class="seg" id="sizes" role="group" aria-label="Thumbnail size">
+        <button type="button" data-size="16:9" class="on">16:9</button>
+        <button type="button" data-size="1:1">1:1</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer>Sample sellers and cards are fictional.</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  const FONTS = {
+    anton:   { h: 'Anton',         hw: 400, b: 'Inter',   name: 'Anton + Inter' },
+    bebas:   { h: 'Bebas Neue',    hw: 400, b: 'Inter',   name: 'Bebas Neue + Inter' },
+    archivo: { h: 'Archivo Black', hw: 400, b: 'Archivo', name: 'Archivo Black + Archivo' },
+    oswald:  { h: 'Oswald',        hw: 700, b: 'Inter',   name: 'Oswald + Inter' }
+  };
+  const PRESETS = [
+    { name: 'Corner Pocket Cards', c1: '#0e3b2e', c2: '#f2c14e', font: 'anton',   logo: null },
+    { name: 'Northside Breaks',    c1: '#1b1f4b', c2: '#ff5a36', font: 'bebas',   logo: null },
+    { name: 'Mint Condition Co.',  c1: '#f4efe6', c2: '#d6336c', font: 'archivo', logo: null }
+  ];
+  const STORE = 'thumbgen-sellers';
+
+  /* ---------- colour helpers ---------- */
+  function rgb(h) {
+    h = String(h).replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    const n = parseInt(h, 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lum(h) {
+    const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function on(h) { return contrast(h, '#111111') >= contrast(h, '#ffffff') ? '#111111' : '#ffffff'; }
+  function pick(fg, bg) { return contrast(fg, bg) >= 3 ? fg : on(bg); }
+
+  /* ---------- drawing helpers ---------- */
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function cover(ctx, img, x, y, w, h) {
+    const r = Math.max(w / img.width, h / img.height);
+    const iw = img.width * r, ih = img.height * r;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+    ctx.restore();
+  }
+  function card(ctx, img, cx, cy, h, deg) {
+    const w = h * 5 / 7, rad = h * 0.03;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(deg * Math.PI / 180);
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = h * 0.06; ctx.shadowOffsetY = h * 0.025;
+    rr(ctx, -w / 2, -h / 2, w, h, rad); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    rr(ctx, -w / 2, -h / 2, w, h, rad); ctx.clip();
+    cover(ctx, img, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+  function initials(n) {
+    return String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+  }
+  function logo(ctx, S, x, y, d, circle) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2); ctx.closePath();
+    if (S.logo) {
+      ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip();
+      cover(ctx, S.logo, x, y, d, d);
+    } else {
+      const cc = circle || S.c2;
+      ctx.fillStyle = cc; ctx.fill();
+      ctx.fillStyle = on(cc);
+      ctx.font = `700 ${d * 0.4}px "${S.fb}"`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(initials(S.name), x + d / 2, y + d / 2 + d * 0.02);
+    }
+    ctx.restore();
+  }
+  function seller(ctx, S, x, y, d, color, circle) {
+    logo(ctx, S, x, y, d, circle);
+    ctx.fillStyle = color;
+    ctx.font = `700 ${d * 0.36}px "${S.fb}"`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(S.name, x + d * 1.25, y + d / 2);
+  }
+  function pill(ctx, text, x, y, size, bg, fg, family) {
+    ctx.font = `700 ${size}px "${family}"`;
+    const w = ctx.measureText(text).width + size * 1.3, h = size * 1.85;
+    rr(ctx, x, y, w, h, h / 2); ctx.fillStyle = bg; ctx.fill();
+    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + size * 0.65, y + h / 2 + size * 0.05);
+    return { w, h };
+  }
+  function wrap(ctx, text, maxW) {
+    const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+    let cur = '';
+    for (const w of words) {
+      const t = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function fit(ctx, text, family, weight, maxW, maxH, maxLines, start, min, lh) {
+    for (let s = Math.round(start); s >= min; s -= 2) {
+      const font = `${weight} ${s}px "${family}"`;
+      ctx.font = font;
+      const L = wrap(ctx, text, maxW);
+      const wide = L.some(l => ctx.measureText(l).width > maxW);
+      if (L.length <= maxLines && L.length * s * lh <= maxH && !wide) return { font, size: s, lines: L, lh };
+    }
+    const font = `${weight} ${Math.round(min)}px "${family}"`;
+    ctx.font = font;
+    return { font, size: Math.round(min), lines: wrap(ctx, text, maxW).slice(0, maxLines), lh };
+  }
+  function lines(ctx, b, x, y, color, align) {
+    ctx.font = b.font; ctx.fillStyle = color;
+    ctx.textAlign = align || 'left'; ctx.textBaseline = 'top';
+    b.lines.forEach((l, i) => ctx.fillText(l, x, y + i * b.size * b.lh));
+    return b.lines.length * b.size * b.lh;
+  }
+  function fitLine(ctx, text, family, weight, start, maxW) {
+    let s = start;
+    do { ctx.font = `${weight} ${Math.round(s)}px "${family}"`; if (ctx.measureText(text).width <= maxW) break; s -= 1; } while (s > 10);
+    return s;
+  }
+  function when(S) {
+    let t = '';
+    if (S.date) {
+      const [y, m, d] = S.date.split('-').map(Number);
+      t = new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
+    }
+    if (S.time) {
+      let [h, mi] = S.time.split(':').map(Number);
+      const ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      t += (t ? '  ·  ' : '') + h + (mi ? ':' + String(mi).padStart(2, '0') : '') + ' ' + ap + (S.tz ? ' ' + S.tz : '');
+    }
+    return t;
+  }
+
+  /* ---------- the four layouts ---------- */
+  function layFeature(ctx, W, H, S) {
+    const M = Math.min(W, H), P = M * 0.065, ink = on(S.c1);
+    ctx.fillStyle = S.c1; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = S.c2;
+    ctx.beginPath(); ctx.moveTo(W * 0.64, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(W * 0.52, H); ctx.closePath(); ctx.fill();
+    const ch = Math.min(H * 0.74, W * 0.42 * 1.4);
+    if (S.imgs[1]) card(ctx, S.imgs[1], W * 0.84, H * 0.53, ch * 0.88, 8);
+    card(ctx, S.imgs[0], W * 0.73, H * 0.5, ch, -6);
+    const d = M * 0.09;
+    seller(ctx, S, P, P, d, ink);
+    let y = P + d + P * 0.6;
+    if (S.tag) { y += pill(ctx, S.tag.toUpperCase(), P, y, M * 0.032, S.c2, on(S.c2), S.fb).h + P * 0.45; }
+    const dateH = M * 0.045;
+    const tb = fit(ctx, S.title.toUpperCase(), S.fh, S.hw, W * 0.5 - P * 1.4, H - y - P - dateH * 2, 3, M * 0.16, M * 0.06, 1.0);
+    lines(ctx, tb, P, y, ink);
+    fitLine(ctx, when(S), S.fb, 700, dateH, W * 0.5 - P * 1.4); ctx.fillStyle = pick(S.c2, S.c1);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(when(S), P, H - P);
+  }
+
+  function laySplit(ctx, W, H, S) {
+    const M = Math.min(W, H), P = M * 0.065, ink = on(S.c1);
+    const sx = W * 0.46;
+    cover(ctx, S.imgs[0], 0, 0, sx, H);
+    ctx.fillStyle = S.c1; ctx.fillRect(sx, 0, W - sx, H);
+    ctx.fillStyle = S.c2; ctx.fillRect(sx, 0, Math.max(8, W * 0.012), H);
+    const x = sx + P * 1.3, mw = W - x - P, d = M * 0.085;
+    let y = P * 1.1;
+    if (S.tag) { y += pill(ctx, S.tag.toUpperCase(), x, y, M * 0.032, S.c2, on(S.c2), S.fb).h + P * 0.5; }
+    const tb = fit(ctx, S.title.toUpperCase(), S.fh, S.hw, mw, H - y - d - P * 3.2, 4, M * 0.14, M * 0.05, 1.0);
+    y += lines(ctx, tb, x, y, ink) + P * 0.45;
+    fitLine(ctx, when(S), S.fb, 700, M * 0.042, mw); ctx.fillStyle = pick(S.c2, S.c1);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(when(S), x, y);
+    seller(ctx, S, x, H - P - d, d, ink);
+  }
+
+  function layLineup(ctx, W, H, S) {
+    const M = Math.min(W, H), P = M * 0.065;
+    const base = lum(S.c1) < 0.2 ? S.c1 : '#121417';
+    ctx.fillStyle = base; ctx.fillRect(0, 0, W, H);
+    const bandH = H * 0.3, top = H - bandH;
+    const n = Math.min(3, S.imgs.length);
+    let ch = top * 0.8, cw = ch * 5 / 7, gap = cw * 0.16;
+    const maxRow = W - P * 2;
+    if (n * cw + (n - 1) * gap > maxRow) { const k = maxRow / (n * cw + (n - 1) * gap); ch *= k; cw *= k; gap *= k; }
+    const x0 = (W - (n * cw + (n - 1) * gap)) / 2 + cw / 2;
+    for (let i = 0; i < n; i++) card(ctx, S.imgs[i], x0 + i * (cw + gap), top / 2 + P * 0.25, ch, (i - (n - 1) / 2) * 5);
+    ctx.fillStyle = S.c2; ctx.fillRect(0, top, W, bandH);
+    const ink = on(S.c2), d = M * 0.075;
+    const tb = fit(ctx, S.title.toUpperCase(), S.fh, S.hw, W * 0.6, bandH - P * 1.4 - M * 0.05, 2, M * 0.11, M * 0.045, 1.0);
+    let y = top + P * 0.6;
+    y += lines(ctx, tb, P, y, ink) + P * 0.25;
+    ctx.font = `700 ${M * 0.038}px "${S.fb}"`; ctx.fillStyle = ink;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(when(S), P, y);
+    // seller, right side of band
+    ctx.font = `700 ${d * 0.36}px "${S.fb}"`;
+    const nameW = ctx.measureText(S.name).width;
+    seller(ctx, S, W - P - nameW - d * 1.25, top + (bandH - d) / 2, d, ink, S.c1);
+    if (S.tag) pill(ctx, S.tag.toUpperCase(), P, P, M * 0.032, S.c2, on(S.c2), S.fb);
+  }
+
+  function layPoster(ctx, W, H, S) {
+    const M = Math.min(W, H), P = M * 0.07, ink = on(S.c2);
+    ctx.fillStyle = S.c2; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = S.c1; ctx.lineWidth = M * 0.012;
+    ctx.strokeRect(P * 0.45, P * 0.45, W - P * 0.9, H - P * 0.9);
+    card(ctx, S.imgs[0], W * 0.775, H * 0.53, Math.min(H * 0.64, W * 0.36 * 1.4), 5);
+    const x = P * 1.2, d = M * 0.085;
+    let y = P * 1.2;
+    const meta = [S.tag, when(S)].filter(Boolean).join('  ·  ').toUpperCase();
+    fitLine(ctx, meta, S.fb, 700, M * 0.036, W - x * 2); ctx.fillStyle = ink;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(meta, x, y);
+    y += M * 0.036 * 1.7 + P * 0.2;
+    const tb = fit(ctx, S.title.toUpperCase(), S.fh, S.hw, W * 0.6 - x, H - y - d - P * 2.4, 4, M * 0.2, M * 0.06, 0.98);
+    lines(ctx, tb, x, y, ink);
+    seller(ctx, S, x, H - P * 1.2 - d, d, ink, S.c1);
+  }
+
+  const LAYOUTS = [
+    { id: 'feature', name: 'Feature', fn: layFeature },
+    { id: 'split',   name: 'Split',   fn: laySplit },
+    { id: 'lineup',  name: 'Lineup',  fn: layLineup },
+    { id: 'poster',  name: 'Poster',  fn: layPoster }
+  ];
+
+  /* ---------- sample product cards (fictional) ---------- */
+  function makeCard(a, b, label, num) {
+    const c = document.createElement('canvas'); c.width = 500; c.height = 700;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 500, 700); g.addColorStop(0, a); g.addColorStop(1, b);
+    x.fillStyle = g; x.fillRect(0, 0, 500, 700);
+    x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 10; x.strokeRect(28, 28, 444, 644);
+    x.fillStyle = 'rgba(255,255,255,.2)';
+    x.beginPath(); x.arc(250, 250, 88, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.moveTo(100, 560); x.quadraticCurveTo(250, 320, 400, 560); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(28, 560, 444, 112);
+    x.fillStyle = '#fff'; x.textBaseline = 'middle';
+    x.font = '700 44px Inter, Arial, sans-serif'; x.textAlign = 'left'; x.fillText(label, 58, 616);
+    x.font = '700 32px Inter, Arial, sans-serif'; x.textAlign = 'right'; x.fillText(num, 442, 616);
+    return c;
+  }
+  function samples() {
+    return [
+      makeCard('#2b5876', '#4e4376', 'ROOKIE', '#12'),
+      makeCard('#c94b4b', '#4b134f', 'AUTO', '/99'),
+      makeCard('#0f9b8e', '#1c3d5a', '1 OF 1', '#1')
+    ];
+  }
+
+  /* ---------- state ---------- */
+  let size = '16:9', imgs = [], logoImg = null, logoData = null, saved = [];
+  try { saved = JSON.parse(localStorage.getItem(STORE) || '[]'); if (!Array.isArray(saved)) saved = []; } catch (e) { saved = []; }
+
+  function allSellers() { return PRESETS.concat(saved); }
+  function fillSellerSelect(selectName) {
+    const sel = $('seller'); sel.textContent = '';
+    allSellers().forEach((s, i) => { const o = new Option(s.name + (i >= PRESETS.length ? ' (saved)' : ''), String(i)); sel.add(o); });
+    const idx = allSellers().findIndex(s => s.name === selectName);
+    sel.value = String(idx >= 0 ? idx : 0);
+  }
+  Object.keys(FONTS).forEach(k => $('font').add(new Option(FONTS[k].name, k)));
+
+  function loadImage(src) {
+    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  }
+  function readFile(f) {
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+  }
+  async function applySeller(s) {
+    $('bname').value = s.name; $('c1').value = s.c1; $('c2').value = s.c2;
+    $('font').value = FONTS[s.font] ? s.font : 'anton';
+    logoData = s.logo || null;
+    logoImg = null;
+    if (logoData) { try { logoImg = await loadImage(logoData); } catch (e) { logoImg = null; } }
+    $('logoIn').value = '';
+    schedule();
+  }
+
+  function state() {
+    const f = FONTS[$('font').value] || FONTS.anton;
+    return {
+      name: $('bname').value.trim() || 'Your Shop',
+      c1: $('c1').value, c2: $('c2').value,
+      fh: f.h, hw: f.hw, fb: f.b, logo: logoImg,
+      title: $('title').value.trim() || 'Your show title',
+      date: $('date').value, time: $('time').value, tz: $('tz').value,
+      tag: $('tag').value.trim(),
+      imgs: imgs.length ? imgs : samples()
+    };
+  }
+
+  /* ---------- output ---------- */
+  const grid = $('grid');
+  LAYOUTS.forEach(L => {
+    const box = document.createElement('div'); box.className = 'opt';
+    const c = document.createElement('canvas'); c.id = 'cv-' + L.id;
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', L.name + ' thumbnail option');
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const t = document.createElement('strong'); t.textContent = L.name;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Download PNG';
+    b.addEventListener('click', () => download(c, L.id));
+    meta.append(t, b); box.append(c, meta); grid.append(box);
+  });
+
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'thumbnail'; }
+  function download(c, id) {
+    c.toBlob(blob => {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = slug($('bname').value) + '-' + id + '-' + size.replace(':', 'x') + '.png';
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, 'image/png');
+  }
+
+  const fontCache = {};
+  function fontsReady(S) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    const key = S.fh + '|' + S.fb;
+    if (!fontCache[key]) {
+      fontCache[key] = Promise.all([
+        document.fonts.load(`${S.hw} 40px "${S.fh}"`),
+        document.fonts.load(`700 40px "${S.fb}"`)
+      ]).catch(() => {});
+    }
+    return fontCache[key];
+  }
+
+  async function render() {
+    const S = state();
+    await fontsReady(S);
+    const [W, H] = size === '1:1' ? [1080, 1080] : [1280, 720];
+    LAYOUTS.forEach(L => {
+      const c = $('cv-' + L.id);
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+      try { L.fn(ctx, W, H, S); } catch (e) { console.error(L.id, e); }
+    });
+  }
+  let pending = false;
+  function schedule() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; render(); }); }
+
+  /* ---------- events ---------- */
+  ['bname', 'c1', 'c2', 'font', 'title', 'date', 'time', 'tz', 'tag'].forEach(id => {
+    $(id).addEventListener('input', schedule); $(id).addEventListener('change', schedule);
+  });
+  $('seller').addEventListener('change', () => { const s = allSellers()[Number($('seller').value)]; if (s) applySeller(s); });
+  $('logoIn').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { logoData = await readFile(f); logoImg = await loadImage(logoData); schedule(); }
+    catch (x) { $('status').textContent = 'That logo could not be read. Try a PNG or JPG.'; }
+  });
+  $('logoClear').addEventListener('click', () => { logoImg = null; logoData = null; $('logoIn').value = ''; schedule(); });
+  $('prodIn').addEventListener('change', async e => {
+    const files = Array.from(e.target.files || []).slice(0, 3);
+    if (!files.length) return;
+    try {
+      imgs = await Promise.all(files.map(f => readFile(f).then(loadImage)));
+      $('status').textContent = imgs.length + ' photo' + (imgs.length > 1 ? 's' : '') + ' added.';
+      schedule();
+    } catch (x) { $('status').textContent = 'One of the photos could not be read. Try PNG or JPG.'; }
+  });
+  $('prodReset').addEventListener('click', () => { imgs = []; $('prodIn').value = ''; $('status').textContent = 'Using sample cards.'; schedule(); });
+  $('saveBrand').addEventListener('click', () => {
+    const s = { name: $('bname').value.trim() || 'Your Shop', c1: $('c1').value, c2: $('c2').value, font: $('font').value, logo: logoData };
+    saved = saved.filter(x => x.name !== s.name).concat([s]);
+    let ok = true;
+    try { localStorage.setItem(STORE, JSON.stringify(saved)); }
+    catch (e) {
+      try { s.logo = null; localStorage.setItem(STORE, JSON.stringify(saved)); $('status').textContent = 'Saved without the logo (logo file too large for this browser).'; }
+      catch (e2) { ok = false; $('status').textContent = 'This browser does not allow saving. The brand still works for now.'; }
+    }
+    fillSellerSelect(s.name);
+    if (ok && !$('status').textContent.startsWith('Saved without')) $('status').textContent = 'Saved "' + s.name + '".';
+  });
+  $('sizes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    size = b.dataset.size;
+    $('sizes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    schedule();
+  });
+  $('form').addEventListener('submit', e => e.preventDefault());
+
+  /* ---------- start ---------- */
+  (function init() {
+    const d = new Date();
+    d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
+    const pad = n => String(n).padStart(2, '0');
+    $('date').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    $('time').value = '20:00';
+    $('title').value = 'Sunday Night Rookie Break';
+    $('tag').value = 'Live break';
+    fillSellerSelect(PRESETS[0].name);
+    applySeller(PRESETS[0]);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  })();
+}
+</script>
+</body>
+</html>
