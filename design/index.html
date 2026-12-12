@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game design samples – Awan Falatehan</title>
+<meta property="og:title" content="Game design samples – Awan Falatehan">
+<meta property="og:description" content="Weapon design document and game design portfolio.">
+<meta property="og:image" content="https://falatehanawan-awawa.github.io/images/love-attire.jpg">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto;
+    max-width: 640px;
+    padding: 48px 20px 64px;
+    font: 17px/1.6 Georgia, "Times New Roman", serif;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  h3 { font-size: 17px; margin: 24px 0 4px; }
+  p { margin: 0 0 12px; }
+  a { color: #1a4fd6; }
+  .small { font-size: 15px; color: #555; }
+  table { border-collapse: collapse; width: 100%; }
+  td { vertical-align: top; padding: 4px 0; }
+  td.year { width: 120px; color: #555; font-size: 15px; white-space: nowrap; padding-right: 12px; }
+  figure { margin: 12px 0 8px; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid #ddd; }
+  figcaption { font-size: 14px; color: #555; margin-top: 4px; }
+  @media (prefers-color-scheme: dark) { figure img { border-color: #333; } figcaption { color: #aaa; } }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 40px 0 16px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #161616; }
+    a { color: #8ab4ff; }
+    .small, td.year { color: #aaa; }
+    hr { border-top-color: #333; }
+  }
+  @media (max-width: 480px) {
+    td.year { display: block; width: auto; padding: 8px 0 0; }
+    td { display: block; }
+  }
+</style>
+</head>
+<body>
+<p><a href="../">← Awan Falatehan</a></p>
+<h1>Game design samples</h1>
+<p>A short design document written as a sample, plus my full game design portfolio.</p>
+<p><a href="../Awan_Falatehan_Game_Portfolio.pdf">Game design portfolio (PDF)</a>: Nature's Ration, Mortem Regia, Afterwork, and Love Attire, with concepts, systems, and playtest notes.<br>
+<a href="../Awan_Falatehan_CV_Game_Design.pdf">Resume (PDF)</a></p>
+
+<h2>Weapon design: Hollow Arcana (magic card catalyst)</h2>
+<p><b>Concept.</b> A deck of enchanted cards that grows stronger the longer you fight, but strips away your defenses as it does. Built for aggressive players who clear waves fast.</p>
+
+<h3>Core mechanic: Arcana Stacks</h3>
+<ul>
+<li>Killing a small enemy (creep) grants 1 Arcana stack.</li>
+<li>Every 4 seconds in combat also grants 1 stack, so the weapon still ramps up against bosses with no creeps.</li>
+<li>Each stack gives +4% ATK and −3% DEF.</li>
+<li>Maximum 10 stacks (+40% ATK, −30% DEF).</li>
+<li>After 6 seconds out of combat, stacks decay at 1 every 2 seconds.</li>
+</ul>
+
+<h3>Player decision</h3>
+<p>Push to max stacks for damage and risk getting one-shot, or play safer at low stacks. The weapon pairs naturally with shielders and healers, the same way HP-cost damage characters in Genshin Impact rely on a shield support.</p>
+
+<h3>Animation and VFX (basic attack)</h3>
+<ul>
+<li><b>0.00s</b> Wrist flick; three cards fan out from the hand.</li>
+<li><b>0.08s</b> Cards leave the hand in a spread, spinning fast.</li>
+<li><b>0.25s</b> Impact: each card shatters into light shards.</li>
+<li><b>Stack feedback:</b> the card trail shifts from calm blue at 0 stacks to deep crimson at 10.</li>
+<li><b>Armor feedback:</b> faint cracks spread across the character's shoulder guard as DEF drops. At max stacks, cards slowly orbit the character as a clear warning sign.</li>
+</ul>
+
+<h3>Balance notes</h3>
+<ul>
+<li>Creep kills make it strongest in wave content; the 4-second timer keeps it usable in boss fights.</li>
+<li>−30% DEF at max must be dangerous enough in endgame, or the cost stops mattering.</li>
+<li>With AI bot companions, the bots should recognize a max-stack ally and prioritize shielding them.</li>
+</ul>
+
+<h3>Open questions for review</h3>
+<ul>
+<li>Should stacks reset on taking a heavy hit, or only decay over time?</li>
+<li>Is 10 stacks reached too fast in creep-heavy areas?</li>
+</ul>
+
+<hr>
+<p>Awan Falatehan · <a href="mailto:falatehanawan@gmail.com">falatehanawan@gmail.com</a> · <a href="https://www.linkedin.com/in/awanfalatehan">LinkedIn</a></p>
+</body>
+</html>
