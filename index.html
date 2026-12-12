@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awan Falatehan</title>
 <meta name="description" content="Awan Falatehan, app and game developer in Jakarta. Unity games, Android and web apps with Firebase, and small AI tools in Python.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Awan Falatehan – Unity game developer">
+<meta property="og:description" content="Games, apps, and tools I have built: Unity games, an Android app with Firebase, and small AI tools in Python.">
+<meta property="og:url" content="https://falatehanawan-awawa.github.io/">
+<meta property="og:image" content="https://falatehanawan-awawa.github.io/images/starsea.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { color-scheme: light dark; }
   body {
@@ -24,6 +32,10 @@
   table { border-collapse: collapse; width: 100%; }
   td { vertical-align: top; padding: 4px 0; }
   td.year { width: 120px; color: #555; font-size: 15px; white-space: nowrap; padding-right: 12px; }
+  figure { margin: 12px 0 8px; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid #ddd; }
+  figcaption { font-size: 14px; color: #555; margin-top: 4px; }
+  @media (prefers-color-scheme: dark) { figure img { border-color: #333; } figcaption { color: #aaa; } }
   hr { border: 0; border-top: 1px solid #ddd; margin: 40px 0 16px; }
   @media (prefers-color-scheme: dark) {
     body { color: #e6e6e6; background: #161616; }
@@ -44,22 +56,44 @@
 <p class="small">
   <a href="mailto:falatehanawan@gmail.com">falatehanawan@gmail.com</a> ·
   <a href="https://wa.me/6285877581585">WhatsApp</a> ·
-  <a href="https://github.com/falatehanawan-AWAWA">GitHub</a>
+  <a href="https://github.com/falatehanawan-AWAWA">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/awanfalatehan">LinkedIn</a>
 </p>
 
-<h2>Work</h2>
-
-<h3>Starsea Rental</h3>
-<p>I run a small PlayStation rental with 7 consoles, so I built my own cashier app for it. It runs on Android and in the browser, syncs through Firebase, keeps working offline, and prints receipts over Bluetooth. A companion Google TV app counts down each session and locks the screen when time runs out. We use it every day.</p>
+<h2>Games</h2>
 
 <h3>Love Attire</h3>
-<p>A mobile dress-up visual novel made in Unity with Naninovel. I'm project lead and developer at Garde Game Tech. We pitched it to publishers at IGDX Bali 2026.</p>
+<figure><img src="images/love-attire.jpg" width="880" height="495" alt="Love Attire key art" loading="lazy">
+<figcaption>Key art by the Love Attire art team.</figcaption></figure>
+<p>A mobile dress-up visual novel made in Unity with Naninovel. I'm project lead and developer at Garde Game Tech: I build the stage flow, rewards, progression, outfit layering, and Google Play Games sign-in, and I merge the team's branches into a playable build. We pitched it to publishers at IGDX Bali 2026.</p>
 
-<h3>Jacky</h3>
-<p>A local AI assistant that runs on my laptop without the cloud. Python, Phi-3 through Ollama, retrieval (RAG), and SQLite for long-term memory. <a href="https://github.com/falatehanawan-AWAWA/jacky_localai_agent">Code on GitHub</a>.</p>
+<h3>Nature's Ration</h3>
+<figure><img src="images/natures-ration.jpg" width="730" height="513" alt="Award certificate for Nature's Ration from Indonesia Corruption Watch" loading="lazy">
+<figcaption>2nd place, Indonesia Corruption Watch national game competition.</figcaption></figure>
+<p>A mobile sim in Unity (C#) where you validate mining permits, feed your family, and decide how much corruption you can live with. Two of us built it in one week. I led the project, designed the three stats that drive the story, and wrote the rule-checking code. <a href="https://timgarde.itch.io">Tim Garde on itch.io</a>.</p>
+
+<h3>Mortem Regia</h3>
+<figure><img src="images/mortem-regia.jpg" width="400" height="224" alt="Mortem Regia gameplay screenshot" loading="lazy"></figure>
+<p>A physics puzzle game from a 48-hour game jam: one shot per level, magic elements, and chain reactions. I led a team of three and worked as game designer and 3D generalist. <a href="https://oraple-studio.itch.io">Oraple Studio on itch.io</a>.</p>
+
+<h3>Afterwork</h3>
+<figure><img src="images/afterwork.jpg" width="862" height="484" alt="Afterwork key art" loading="lazy"></figure>
+<p>A mobile narrative game about Anto, a working-class breadwinner. Each level mixes a street walk with story choices, and coins lose value to inflation, so saving for the family competes with buying help for the day. I was the game designer. Prototype on itch.io.</p>
+
+<h2>Apps and tools</h2>
+
+<h3>Starsea Rental</h3>
+<figure><img src="images/starsea.jpg" width="1200" height="675" alt="Screens from the Starsea Rental cashier app" loading="lazy">
+<figcaption>Money figures and staff names are blurred.</figcaption></figure>
+<p>I run a small PlayStation rental with 7 consoles, so I built my own cashier app for it. It runs on Android and in the browser, syncs through Firebase, keeps working offline, and prints receipts over Bluetooth. A companion Google TV app counts down each session and locks the screen when time runs out. We use it every day.</p>
 
 <h3>Show thumbnail generator</h3>
+<figure><img src="images/thumbnail-generator.jpg" width="1200" height="675" alt="Four thumbnail layouts made by the generator" loading="lazy"></figure>
 <p>A browser tool that turns a seller's brand kit and show details into four thumbnail options, ready to download. Built as a working demo for a client brief. <a href="thumbnail-demo/">Try it</a>.</p>
+
+<h3>Jacky</h3>
+<figure><img src="images/jacky.jpg" width="872" height="648" alt="A conversation with Jacky" loading="lazy"></figure>
+<p>A local AI assistant that runs on my laptop without the cloud. Python, Phi-3 through Ollama, and SQLite for long-term memory, so it remembers past conversations between sessions. <a href="https://github.com/falatehanawan-AWAWA/jacky_localai_agent">Code on GitHub</a>.</p>
 
 <h3>Garde IoT</h3>
 <p>An ESP32 device that measures air pollution and wind speed, with a Node-RED dashboard. Course project at BINUS.</p>
@@ -72,7 +106,7 @@
 
 <h2>Education</h2>
 <table>
-  <tr><td class="year">2026 – 2027</td><td>Master of Computer Science, BINUS University, Jakarta. GPA 4.00</td></tr>
+  <tr><td class="year">2026 – 2027</td><td>Master of Computer Science (in progress), BINUS University, Jakarta. GPA 4.00</td></tr>
   <tr><td class="year">2021 – 2025</td><td>Bachelor of Visual Communication Design, Universitas Dian Nuswantoro, Semarang</td></tr>
 </table>
 
