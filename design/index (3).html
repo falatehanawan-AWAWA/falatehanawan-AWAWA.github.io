@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game design samples – Awan Falatehan</title>
+<meta property="og:title" content="Game design samples – Awan Falatehan">
+<meta property="og:description" content="Weapon design document and game design portfolio.">
+<meta property="og:image" content="https://falatehanawan-awawa.github.io/images/love-attire.jpg">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto;
+    max-width: 640px;
+    padding: 48px 20px 64px;
+    font: 17px/1.6 Georgia, "Times New Roman", serif;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  h3 { font-size: 17px; margin: 24px 0 4px; }
+  p { margin: 0 0 12px; }
+  a { color: #1a4fd6; }
+  .small { font-size: 15px; color: #555; }
+  table { border-collapse: collapse; width: 100%; }
+  td { vertical-align: top; padding: 4px 0; }
+  td.year { width: 120px; color: #555; font-size: 15px; white-space: nowrap; padding-right: 12px; }
+  figure { margin: 12px 0 8px; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid #ddd; }
+  figcaption { font-size: 14px; color: #555; margin-top: 4px; }
+  @media (prefers-color-scheme: dark) { figure img { border-color: #333; } figcaption { color: #aaa; } }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 40px 0 16px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #161616; }
+    a { color: #8ab4ff; }
+    .small, td.year { color: #aaa; }
+    hr { border-top-color: #333; }
+  }
+  @media (max-width: 480px) {
+    td.year { display: block; width: auto; padding: 8px 0 0; }
+    td { display: block; }
+  }
+</style>
+</head>
+<body>
+<p><a href="../">← Awan Falatehan</a></p>
+<h1>Game design samples</h1>
+<p>A short design document written as a sample, plus my full game design portfolio.</p>
+<p><a href="../Awan_Falatehan_Game_Portfolio.pdf">Game design portfolio (PDF)</a>: Nature's Ration, Mortem Regia, Afterwork, and Love Attire, with concepts, systems, and playtest notes.<br>
+<a href="../Awan_Falatehan_CV_Game_Design.pdf">Resume (PDF)</a></p>
+
+<h2>Weapon design: Hollow Arcana (magic card catalyst)</h2>
+<p><b>Concept.</b> A deck of enchanted cards that grows stronger the longer you fight, but strips away your defenses as it does. Built for aggressive players who clear waves fast.</p>
+
+<h3>Core mechanic: Arcana Stacks</h3>
+<ul>
+<li>Killing a small enemy (creep) grants 1 Arcana stack.</li>
+<li>Every 4 seconds in combat also grants 1 stack, so the weapon still ramps up against bosses with no creeps.</li>
+<li>Each stack gives +4% ATK and −3% DEF.</li>
+<li>Maximum 10 stacks (+40% ATK, −30% DEF).</li>
+<li>After 6 seconds out of combat, stacks decay at 1 every 2 seconds.</li>
+</ul>
+
+<figure><svg viewBox="0 0 480 150" width="100%" role="img" aria-label="Stack flow: creep kill or every 4 seconds in combat adds 1 stack, max 10; after 6 seconds out of combat, lose 1 stack every 2 seconds" style="max-width:480px;font-family:Georgia,serif;font-size:12px">
+<rect width="480" height="150" fill="#fff" stroke="#ddd"/>
+<rect x="20" y="20" width="130" height="38" rx="6" fill="#f3f3f3" stroke="#999"/><text x="34" y="43">Kill a creep</text>
+<rect x="20" y="88" width="130" height="38" rx="6" fill="#f3f3f3" stroke="#999"/><text x="30" y="111">4s in combat</text>
+<rect x="190" y="52" width="110" height="44" rx="6" fill="#fbe9ec" stroke="#c0182f"/><text x="206" y="72">+1 stack</text><text x="206" y="88">(max 10)</text>
+<rect x="340" y="52" width="122" height="44" rx="6" fill="#e9effb" stroke="#3b6fd4"/><text x="350" y="72">6s out of combat</text><text x="350" y="88">−1 stack / 2s</text>
+<path d="M150 39 L190 66" stroke="#333" fill="none" marker-end="url(#a)"/><path d="M150 107 L190 82" stroke="#333" fill="none" marker-end="url(#a)"/>
+<path d="M300 74 L340 74" stroke="#333" fill="none" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+</svg><figcaption>How stacks are gained and lost. The timer keeps the weapon useful in boss fights without creeps.</figcaption></figure>
+<figure><svg viewBox="0 0 480 240" width="100%" role="img" aria-label="Chart: ATK rises 4% and DEF falls 3% per stack, from 0 to 10 stacks" style="max-width:480px;font-family:Georgia,serif;font-size:12px">
+<rect width="480" height="240" fill="#fff" stroke="#ddd"/>
+<line x1="60" y1="30" x2="60" y2="180" stroke="#999"/><line x1="60" y1="170" x2="380" y2="170" stroke="#999" stroke-dasharray="3 3"/>
+<polyline points="60,170 92,158 124,146 156,134 188,122 220,110 252,98 284,86 316,74 348,62 380,50" fill="none" stroke="#c0182f" stroke-width="2.5"/>
+<polyline points="60,50 92,59 124,68 156,77 188,86 220,95 252,104 284,113 316,122 348,131 380,140" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="388" y="54" fill="#c0182f">ATK +40%</text><text x="388" y="144" fill="#3b6fd4">DEF −30%</text>
+<text x="64" y="44" fill="#3b6fd4">DEF 100%</text><text x="64" y="188" fill="#c0182f">ATK base</text>
+<text x="56" y="225">0</text><text x="350" y="225">10 stacks</text>
+<text x="170" y="225">card trail colour</text>
+<rect x="60" y="196" width="16" height="12" fill="#3b6fd4"/><rect x="76" y="196" width="32" height="12" fill="#4a66c8"/><rect x="108" y="196" width="32" height="12" fill="#5a5dbb"/><rect x="140" y="196" width="32" height="12" fill="#6b54ad"/><rect x="172" y="196" width="32" height="12" fill="#7b4b9f"/><rect x="204" y="196" width="32" height="12" fill="#8c4291"/><rect x="236" y="196" width="32" height="12" fill="#9c3983"/><rect x="268" y="196" width="32" height="12" fill="#ad3075"/><rect x="300" y="196" width="32" height="12" fill="#bd2767"/><rect x="332" y="196" width="32" height="12" fill="#cd1e59"/><rect x="364" y="196" width="16" height="12" fill="#c0182f"/>
+</svg><figcaption>Each stack trades 3% DEF for 4% ATK. The card trail colour tells everyone nearby how far the player has pushed.</figcaption></figure>
+<h3>Player decision</h3>
+<p>Push to max stacks for damage and risk getting one-shot, or play safer at low stacks. The weapon pairs naturally with shielders and healers, the same way HP-cost damage characters in Genshin Impact rely on a shield support.</p>
+
+<h3>Animation and VFX (basic attack)</h3>
+<ul>
+<li><b>0.00s</b> Wrist flick; three cards fan out from the hand.</li>
+<li><b>0.08s</b> Cards leave the hand in a spread, spinning fast.</li>
+<li><b>0.25s</b> Impact: each card shatters into light shards.</li>
+<li><b>Stack feedback:</b> the card trail shifts from calm blue at 0 stacks to deep crimson at 10.</li>
+<li><b>Armor feedback:</b> faint cracks spread across the character's shoulder guard as DEF drops. At max stacks, cards slowly orbit the character as a clear warning sign.</li>
+</ul>
+
+<figure><svg viewBox="0 0 480 170" width="100%" role="img" aria-label="Basic attack timeline: wrist flick at 0.00s, cards released at 0.08s, impact at 0.25s" style="max-width:480px;font-family:Georgia,serif;font-size:12px">
+<rect width="480" height="170" fill="#fff" stroke="#ddd"/>
+<line x1="40" y1="130" x2="450" y2="130" stroke="#999"/>
+<circle cx="70" cy="130" r="4"/><circle cx="190" cy="130" r="4"/><circle cx="380" cy="130" r="4"/>
+<text x="56" y="152">0.00s</text><text x="176" y="152">0.08s</text><text x="366" y="152">0.25s</text>
+<rect x="51" y="62" width="18" height="26" rx="3" fill="#fff" stroke="#333" transform="rotate(-20 60 75)"/><rect x="61" y="59" width="18" height="26" rx="3" fill="#fff" stroke="#333" transform="rotate(0 70 72)"/><rect x="71" y="62" width="18" height="26" rx="3" fill="#fff" stroke="#333" transform="rotate(20 80 75)"/>
+<text x="34" y="112">fan out</text>
+<rect x="161" y="47" width="18" height="26" rx="3" fill="#fff" stroke="#333" transform="rotate(-40 170 60)"/><rect x="186" y="62" width="18" height="26" rx="3" fill="#fff" stroke="#333" transform="rotate(30 195 75)"/><rect x="211" y="42" width="18" height="26" rx="3" fill="#fff" stroke="#333" transform="rotate(80 220 55)"/>
+<path d="M150 90 Q190 40 240 60" fill="none" stroke="#7b4b9f" stroke-dasharray="4 3"/>
+<text x="150" y="112">spin and release</text>
+<g stroke="#c0182f" stroke-width="2">
+<line x1="380" y1="72" x2="380" y2="48"/><line x1="380" y1="72" x2="400" y2="58"/><line x1="380" y1="72" x2="402" y2="80"/>
+<line x1="380" y1="72" x2="360" y2="58"/><line x1="380" y1="72" x2="358" y2="82"/><line x1="380" y1="72" x2="384" y2="96"/>
+</g>
+<text x="338" y="112">shatter into shards</text>
+</svg><figcaption>Basic attack timing. The short 0.08s release keeps the attack responsive; the shatter at 0.25s confirms the hit.</figcaption></figure>
+<h3>Balance notes</h3>
+<ul>
+<li>Creep kills make it strongest in wave content; the 4-second timer keeps it usable in boss fights.</li>
+<li>−30% DEF at max must be dangerous enough in endgame, or the cost stops mattering.</li>
+<li>With AI bot companions, the bots should recognize a max-stack ally and prioritize shielding them.</li>
+</ul>
+
+<h3>Open questions for review</h3>
+<ul>
+<li>Should stacks reset on taking a heavy hit, or only decay over time?</li>
+<li>Is 10 stacks reached too fast in creep-heavy areas?</li>
+</ul>
+
+<hr>
+<p>Awan Falatehan · <a href="mailto:falatehanawan@gmail.com">falatehanawan@gmail.com</a> · <a href="https://www.linkedin.com/in/awanfalatehan">LinkedIn</a></p>
+</body>
+</html>
